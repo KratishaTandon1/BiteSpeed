@@ -1,17 +1,27 @@
-**Bitespeed Identity Reconciliation Service**
+# Identity Reconciliation Service
 
-Ek backend service jo multiple user contacts ko track karti hai aur unhe ek **Primary Identity** mein consolidate (merge) karti hai.
+A specialized backend service built for **Bitespeed** to consolidate user identities across multiple purchases.
 
-### 🛠 Tech Stack
-- **Language**: TypeScript
+## 🎯 The Problem
+When a user shops multiple times with different email/phone combinations, they often end up with fragmented profiles. This service links those fragments into a single identity.
+
+## 🚀 Features
+- **Smart Linking**: Connects new contact info to existing primary accounts.
+- **Primary-to-Secondary Conversion**: Automatically merges two primary accounts when a link is discovered.
+- **Consolidated Response**: Returns a complete history of emails, phones, and linked IDs.
+
+## 🛠 Tech Stack
+- **Runtime**: Node.js & TypeScript
 - **Framework**: Express.js
-- **Database**: PostgreSQL (Neon.tech)
+- **Database**: PostgreSQL (Neon)
 
-### 🚀 Setup Instructions
-1. Repository clone karein.
-2. `npm install` chalayein.
-3. `.env` file mein apna `DATABASE_URL` dalein.
-4. `npm run dev` se server start karein.
+## 🚦 API Reference
+### Identify User
+`POST /identify`
 
-### 📮 API Endpoint
-**POST** `/identify`
+**Payload:**
+```json
+{
+  "email": "test@example.com",
+  "phoneNumber": "123456"
+}
